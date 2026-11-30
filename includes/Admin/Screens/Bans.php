@@ -115,6 +115,12 @@ final class Bans extends Screen {
 		if ( 'create' === $op ) {
 			$type    = in_array( $post['type'] ?? '', array( 'url', 'tag', 'tags', 'pattern' ), true ) ? $post['type'] : 'url';
 			$pattern = (string) ( $post['pattern'] ?? '' );
+			// A url ban has no host field, and Trident keys pages by host: from
+			// 1.9.0 it refuses a path when it knows more than one host. A path
+			// is a page of this shop.
+			if ( 'url' === $type && str_starts_with( $pattern, '/' ) && ! str_starts_with( $pattern, '//' ) ) {
+				$pattern = home_url( $pattern );
+			}
 			Operator::report( sprintf( 'Ban %s %s', $type, $pattern ), $fleet->on( $targets, static fn ( TridentClient $c ): BanCreateResponse => $c->createBan( $pattern, $type ) ), static fn ( BanCreateResponse $r ): string => sprintf( 'ban #%s recorded', (string) $r->id ) );
 		} elseif ( 'delete' === $op ) {
 			$id = (string) ( $post['id'] ?? '' );
