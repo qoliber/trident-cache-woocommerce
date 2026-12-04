@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "58c57adcd8295e43ee40fb8d740c2153",
+    "content-hash": "d2c4823a21490b0d65e7a4da10b22be7",
     "packages": [
         {
             "name": "psr/http-client",
@@ -331,11 +331,11 @@
         },
         {
             "name": "qoliber/trident-php",
-            "version": "1.8.99",
+            "version": "1.9.99",
             "dist": {
                 "type": "path",
                 "url": "../../../php-library",
-                "reference": "7138be33c63db3a8cc2940fe490c358878adf932"
+                "reference": "daff925b6fb2406a4e676f165a127616bf6492c2"
             },
             "require": {
                 "php": "^8.1",
@@ -6304,5 +6304,5 @@
     "platform-overrides": {
         "php": "8.1.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

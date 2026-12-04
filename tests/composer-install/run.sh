@@ -7,7 +7,7 @@
 # enough WordPress to see it boot on the site's autoloader.
 #
 # The plugin and the library come from this tree (the files a clone would have:
-# tracked plus new, not ignored), through path repositories versioned 1.8.99 —
+# tracked plus new, not ignored), through path repositories versioned 1.9.99 —
 # as Packagist would serve the released tags. Everything else (PSR interfaces,
 # composer/installers) comes from Packagist. Unprivileged containers.
 set -euo pipefail
@@ -29,8 +29,8 @@ cat > "$SITE/composer.json" <<'JSON'
     "name": "example/shop",
     "type": "project",
     "repositories": [
-        { "type": "path", "url": "packages/plugin", "options": { "symlink": false, "versions": { "qoliber/trident-cache-woocommerce": "1.8.99" } } },
-        { "type": "path", "url": "packages/library", "options": { "symlink": false, "versions": { "qoliber/trident-php": "1.8.99" } } }
+        { "type": "path", "url": "packages/plugin", "options": { "symlink": false, "versions": { "qoliber/trident-cache-woocommerce": "1.9.99" } } },
+        { "type": "path", "url": "packages/library", "options": { "symlink": false, "versions": { "qoliber/trident-php": "1.9.99" } } }
     ],
     "require": {
         "composer/installers": "^2.3",

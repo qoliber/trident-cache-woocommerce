@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 9.0
 WC tested up to: 11.1
-Stable tag: 1.8.0-beta.1
+Stable tag: 1.9.0-beta.1
 License: MIT
 
 Full-page caching for WooCommerce behind the Trident HTTP cache: cache tags, safe cacheability, durable purges, private content from a local cache, optional ESI for shared blocks.
@@ -24,6 +24,9 @@ Tested with WordPress 7.1.2, WooCommerce 11.1.2 and Storefront 4.6.2 on PHP 8.3,
 See README.md for the design, the Trident configuration and the WP-CLI commands.
 
 == Changelog ==
+
+= 1.9.0-beta.1 =
+* Released with Trident 1.9 (lockstep): 1.9.x of this plugin works with Trident 1.9. It requires qoliber/trident-php ~1.9.0, the library released with it.
 
 = 1.8.0-beta.1 =
 * Versioning follows Trident (lockstep): 1.8.x of this plugin works with Trident 1.8. This is the first release on that scheme, still marked beta until the plugin has run on a production shop.
