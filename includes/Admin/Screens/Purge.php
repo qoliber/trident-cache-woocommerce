@@ -82,6 +82,27 @@ final class Purge extends Screen {
 	}
 
 	/**
+	 * A path of this shop as an absolute URL: the home URL's scheme and host
+	 * (with its port), and the path as a browser requests it. The home URL's
+	 * own path, a subdirectory install's base, is not prepended: the path a
+	 * browser requests already holds it. `home_url( $path )` prepended it, so
+	 * /store/product/x became /store/store/product/x (1.9.1).
+	 *
+	 * @param string $path A path, `/` first.
+	 * @param string $home The home URL.
+	 * @return string
+	 */
+	public static function page_url( string $path, string $home ): string {
+		$home  = str_contains( $home, '://' ) ? $home : 'https://' . $home;
+		$parts = function_exists( 'wp_parse_url' ) ? wp_parse_url( $home ) : parse_url( $home ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- the WordPress function when WordPress is loaded.
+		$parts = is_array( $parts ) ? $parts : array();
+		$scheme = ! empty( $parts['scheme'] ) ? strtolower( (string) $parts['scheme'] ) : 'https';
+		$host   = ! empty( $parts['host'] ) ? strtolower( (string) $parts['host'] ) : '';
+		$port   = isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '';
+		return $scheme . '://' . $host . $port . $path;
+	}
+
+	/**
 	 * A URL of this site, split for the admin API; null for anything else.
 	 *
 	 * A path is taken as this site's. An absolute URL must be on this site's

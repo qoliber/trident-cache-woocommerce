@@ -25,8 +25,12 @@ See README.md for the design, the Trident configuration and the WP-CLI commands.
 
 == Changelog ==
 
+= 1.9.1 — unreleased =
+* A url ban typed as a path is a page of this shop as a browser requests it. On a shop installed in a subdirectory (https://example.com/store) the path was appended to the home URL, so /store/product/x became /store/store/product/x, a page that does not exist, and the ban reported success.
+
 = 1.9.0-beta.1 =
 * Released with Trident 1.9 (lockstep): 1.9.x of this plugin works with Trident 1.9. It requires qoliber/trident-php ~1.9.0, the library released with it.
+* The Bans screen records a url ban typed as a path as a page of this shop: Trident 1.9 refuses a path that names no host when it knows more than one. (Added to these notes in 1.9.1. On a shop installed in a subdirectory the path was doubled; see 1.9.1.)
 
 = 1.8.0-beta.1 =
 * Versioning follows Trident (lockstep): 1.8.x of this plugin works with Trident 1.8. This is the first release on that scheme, still marked beta until the plugin has run on a production shop.
